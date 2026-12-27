@@ -23,7 +23,8 @@ while (again.ToLower() == "a")
     int[] výlety = { 1500, 2000, 2200, 1500, 4000, 1500, 1200, 3000, 2500, 1500 };
 
 //Aktivity pro kažjé město (ve stejném pořadí jak jsou města vypsaná).  
-    string[] příroda = {
+    string[] příroda = 
+    {
         "Procházka v parku Villa Borghese, výlet k jezeru Bracciano.",
         "Lucemburské zahrady, Boulogneský lesík.",
         "Hyde Park, pozorování jelenů v Richmond Parku.",
@@ -36,7 +37,8 @@ while (again.ToLower() == "a")
         "Vídeňský les, plavba po dunaji.",
     };
 
-    string[] kultura = {
+    string[] kultura = 
+    {
         "Koloseum, Vatikánská muzea, Pantheon",
         "Muzeumm Louvre, Eiffelova věž, katedrála Notre-Dame",
         "Britské muzeum, Tower of London",
@@ -49,7 +51,8 @@ while (again.ToLower() == "a")
         "zámek Schönbrunn, Státní opera",
     };
 
-    string[] zážitky = {
+    string[] zážitky =
+    {
         "kurz vaření těstovin, projížďka na skútru",
         "Plavba po Seině, kabaret Moulin Rouge",
         "muzikál na West Endu, vyhlídkové kolo London Eye",
@@ -60,31 +63,164 @@ while (again.ToLower() == "a")
         "vyhlídka Burdž Chalífa, sjíždění písečných dun",
         "surfování, šnorchlování, houpačka nad džunglí",
         "zábavní park Prátr, koncert klasické hudby",    
-        };
+    };
 
-    string[] pohoda = {
-     "zmrzlina u fontány di Trevi, posezení na náměstí",
-     "kavárny na Montmartru, nákupy",
-     "odpolední čaj, procházka po trzích",
-     "pláž Barceloneta, tapas bary",
-     "termální lázně Blue Lagoon",
-     "pláže athénské riviéry, tavérny ve čtvrti Plaka",
-     "pláže v Cascais, kavárny s koláčky pastel de nata",
-     "pláž jumeirah, hotelové bazény",
-     "masáže, lázně a pláže",
-     "Vídeňské kavárny, Sachrův dort", 
+    string[] pohoda = 
+    {
+        "zmrzlina u fontány di Trevi, posezení na náměstí",
+        "kavárny na Montmartru, nákupy",
+        "odpolední čaj, procházka po trzích",
+        "pláž Barceloneta, tapas bary",
+        "termální lázně Blue Lagoon",
+        "pláže athénské riviéry, tavérny ve čtvrti Plaka",
+        "pláže v Cascais, kavárny s koláčky pastel de nata",
+        "pláž jumeirah, hotelové bazény",
+        "masáže, lázně a pláže",
+        "Vídeňské kavárny, Sachrův dort", 
     };
 
 //výběr města
     Console.WriteLine("Vyberte si město kam chcete letět:");
     for (int i = 0; i < města.Length; i++)
     {
-        Console.Write("{0} -", i + 1);
+        Console.Write("{0} - ", i + 1);
         Console.ForegroundColor = ConsoleColor.Green; //zelené písmo měst
         Console.Write(města[i]);
         Console.ResetColor(); //konec barvy
         Console.WriteLine("(letenka tam, i zpět {0} Kč, den {1} Kč)", cenyletenek[i], dennínáklady[i]);
     }
+
+    Console.Write("Vaše volba (volbu zadejte v číslech): ");
+    int město;
+    while (!int.TryParse(Console.ReadLine(), out město) || město < 1 || město > města.Length)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write("Nezadali jste správně. Zadejte číslo 1 - 10: ");
+        Console.ResetColor();
+    }
+    int index = město -1; //pole se čísluje od 0
+    //zadání rozpočtu
+    //kontrola budgetu u každého města
+    int minimum = cenyletenek[index] + dennínáklady[index] + výlety[index];
+    Console.WriteLine();
+    Console.WriteLine("do Města {0} potřebujete alespoň {1} Kč", města[index], minimum);
+    Console.WriteLine("Zadejte svůj rozpočet v Kč (celé číslo): ");
+    int rozpočet;
+    int počet = 0;
+    while (!int.TryParse(Console.ReadLine(), out rozpočet))
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Nezadali jste celé číslo. Zadejte jej znovu: ");
+        Console.ResetColor();
+    }
+    while (rozpočet < minimum)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("To nestačí. Zadejte alespoň {0} Kč: ", minimum);
+        Console.ResetColor();
+        Console.WriteLine("Máte větší rozpočet? (a/n): ");
+        string odpověď = Console.ReadLine() ?? "";
+
+        if (odpověď == "a")
+        {
+           Console.WriteLine("Zadejte nový rozpočet v Kč: ");
+           while (!int.TryParse(Console.ReadLine(), out rozpočet))
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Nezadali jste celé číslo. Zkuste to znovu: ");
+                Console.ResetColor();
+            }
+
+        } 
+        else
+        {
+            Console.WriteLine("S tímto rozpočtem se můžete podívat do:");
+            for (int i = 0; i < města.Length; i++)
+            {
+                if (cenyletenek[i] + výlety[i] + dennínáklady[i] <= rozpočet)
+                {
+                    Console.WriteLine("{0} - {1}", i + 1, města[i]);
+                    počet++;
+                }    
+        
+            } 
+        
+            odpověď = "n";
+            if (počet > 0)
+            {
+                Console.WriteLine("Chcete jiné město? (a/n): ");
+                odpověď = Console.ReadLine() ?? "";
+            }       
+
+            if (odpověď != "a")
+            {
+                Console.WriteLine("Děkujeme za použití našeho programu!");
+                return; //ukončí program
+            }   
+
+            Console.WriteLine("Zadejte nové město ze seznamu (čísla): ");
+            int novéměsto;
+            while (!int.TryParse(Console.ReadLine(), out novéměsto) || novéměsto < 1 || novéměsto > města.Length || cenyletenek[novéměsto - 1] + výlety[novéměsto - 1] + dennínáklady[novéměsto - 1] > rozpočet)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Vyberte číslo z nového seznamu: ");
+                Console.ResetColor();
+            }
+                index = novéměsto - 1;
+                minimum = cenyletenek[index] + výlety[index] + dennínáklady[index];  
+        }       
+    }
+
+   
+
+
+//výběr aktivit
+    Console.WriteLine();
+    Console.WriteLine("Vaše plány v daném městě?");
+    Console.WriteLine("1 - příroda");
+    Console.WriteLine("2 - kultura");
+    Console.WriteLine("3 - zážitky");
+    Console.WriteLine("4 - pohoda");
+    Console.WriteLine("Vaše volba (zadejte v číslech): "); 
+    int volba;
+    while (!int.TryParse(Console.ReadLine(), out volba) || volba < 1 || volba > 4)
+    {
+         Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Nezadali jste správné číslo. Zadejte prosím znovu (1 - 4): ");
+        Console.ResetColor();
+    }
+    
+    string[] aktivity = příroda;
+    if (volba == 2) aktivity = kultura;
+    if (volba == 3) aktivity = zážitky;
+    if (volba == 4) aktivity = pohoda;
+
+    string[] nazvyaktivit = { "příroda", "kultura", "zážitky", "pohoda" };
+
+    //výsledek uživatele
+    Console.WriteLine();
+    Console.WriteLine("=================Váš plán====================");
+    Console.WriteLine("Destinace:   {0}", města[index]);
+    Console.WriteLine("Rozpočet:    {0}", rozpočet);
+    Console.WriteLine("Aktivita:    {0}", nazvyaktivit[volba -1]);
+    Console.WriteLine("Tip:         {0}", aktivity[index]);
+    Console.WriteLine("=============================================");
+
+    //od rozpočtu odečteme letenky a výlety, zbytek je na jednotlivé dny
+    int zbytek = rozpočet - cenyletenek[index] - výlety[index];
+    int dny = zbytek / dennínáklady[index]; //celočíselné dělení = jen celé dny
+
+    Console.WriteLine();
+    Console.WriteLine("=================Náklady====================");
+    Console.WriteLine("Letenky:        -{0}", cenyletenek[index]);
+    Console.WriteLine("Výlety (cca):   -{0}", výlety[index]);
+    Console.WriteLine("Náklady na den:  {0}", dennínáklady[index]);
+    Console.WriteLine("=============================================");
+    Console.WriteLine();
+
+    Console.WriteLine("Počet dní, které tam můžete být: {0}", dny);
+    Console.WriteLine("Za pobyt zaplatíte {0} Kč a zbyde Vám {1} Kč.", dny * dennínáklady[index], zbytek - dny * dennínáklady[index]);
+
     Console.Write("Pro opakování programu stiskněte klávesu a. a následně klávesu enter");
     again = Console.ReadLine() ?? "";
 }
