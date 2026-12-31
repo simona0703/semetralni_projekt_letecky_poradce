@@ -91,7 +91,7 @@ while (again.ToLower() == "a")
         Console.ForegroundColor = ConsoleColor.Green; //zelené písmo měst
         Console.Write(města[i]);
         Console.ResetColor(); //konec barvy
-        Console.WriteLine("  (letenka tam, i zpět {0} Kč, den {1} Kč)", cenyletenek[i], dennínáklady[i]);
+        Console.WriteLine("  (letenka tam i zpět {0} Kč, den {1} Kč)", cenyletenek[i], dennínáklady[i]);
     }
     Console.WriteLine();
     Console.Write("Vaše volba (volbu zadejte v číslech): ");
@@ -108,7 +108,7 @@ while (again.ToLower() == "a")
     int minimum = cenyletenek[index] + dennínáklady[index] + výlety[index];
     Console.WriteLine();
     Console.ForegroundColor = ConsoleColor.Red;
-    Console.WriteLine("do Města {0} potřebujete alespoň {1} Kč", města[index], minimum);
+    Console.WriteLine("Do města {0} potřebujete alespoň {1} Kč", města[index], minimum);
     Console.ResetColor();
     Console.WriteLine("Zadejte svůj rozpočet v Kč (celé číslo): ");
     int rozpočet;
@@ -237,9 +237,9 @@ while (again.ToLower() == "a")
 
     Console.ForegroundColor = ConsoleColor.Magenta;
     Console.WriteLine("Počet dní, které tam můžete být: {0}", dny);
-    Console.WriteLine("Za pobyt zaplatíte {0} Kč a zbyde Vám {1} Kč.", dny * dennínáklady[index], zbytek - dny * dennínáklady[index]);
+    Console.WriteLine("Za pobyt zaplatíte {0} Kč a zbude Vám {1} Kč.", dny * dennínáklady[index], zbytek - dny * dennínáklady[index]);
     Console.ResetColor();
 
-    Console.Write("Pro opakování programu stiskněte klávesu a. a následně klávesu enter");
+    Console.Write("Pro opakování programu stiskněte klávesu a, a následně klávesu enter");
     again = Console.ReadLine() ?? "";
 }
