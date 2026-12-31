@@ -130,6 +130,13 @@ while (again.ToLower() == "a")
 
         Console.WriteLine("Máte vyšší rozpočet? (a/n): ");
         string odpověď = Console.ReadLine() ?? "";
+        while (odpověď != "a" && odpověď != "n")
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Napište pouze počáteční písmeno (a/n): ");
+            Console.ResetColor();
+         odpověď = Console.ReadLine() ?? "";
+        }
 
         if (odpověď == "a")
         {
