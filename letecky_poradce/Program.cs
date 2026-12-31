@@ -145,7 +145,9 @@ while (again.ToLower() == "a")
             Console.WriteLine("Zadejte nový rozpočet v Kč: ");
             while (!int.TryParse(Console.ReadLine(), out rozpočet))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine("Nezadali jste celé číslo, zkuste to znovu: ");
+                Console.ResetColor();
             }
         }
         else
