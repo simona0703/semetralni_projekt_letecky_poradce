@@ -115,7 +115,9 @@ while (again.ToLower() == "a")
     int počet = 0;
     while (!int.TryParse(Console.ReadLine(), out rozpočet))
     {
-            Console.WriteLine("Nezadali jste celé číslo, zkuste to znovu: ");
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Nezadali jste celé číslo, zkuste to znovu: ");
+        Console.ResetColor();
     }
 
     while (rozpočet < minimum)
